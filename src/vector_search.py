@@ -15,7 +15,7 @@ def load_json(path):
 
 
 def vector_search(model, chunks, chunk_vectors, query, k=TOP_K, sector=None):
-    v_query = model.encode(query)
+    v_query = model.encode(query, show_progress_bar=False)
     scores = util.cos_sim(v_query, chunk_vectors)[0]
     ranked = scores.argsort(descending=True).tolist()
 
@@ -33,13 +33,13 @@ def first_correct_rank(results, expected_chunks):
 
 
 def main():
-    model = SentenceTransformer(MODEL_NAME)
+    model = SentenceTransformer(MODEL_NAME, local_files_only=True)
     print(f"Longueur maximale lue par le modèle : {model.max_seq_length} tokens")
 
     chunks = load_json(DATA_DIR / "processed" / "chunks.json")
     questions = load_json(EVAL_DIR / "questions.json")
 
-    chunk_vectors = model.encode([c["text"] for c in chunks])
+    chunk_vectors = model.encode([c["text"] for c in chunks], show_progress_bar=False)
 
     found_count = 0
     for q in questions:

@@ -3,8 +3,8 @@ from pathlib import Path
 from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
 
-from bm25_search import first_correct_rank, load_json, search, tokenize
-from vector_search import MODEL_NAME, vector_search
+from src.bm25_search import first_correct_rank, load_json, search, tokenize
+from src.vector_search import MODEL_NAME, vector_search
 
 DATA_DIR = Path("data")
 EVAL_DIR = Path("eval")
