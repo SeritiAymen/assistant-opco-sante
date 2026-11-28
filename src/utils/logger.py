@@ -24,7 +24,7 @@ class StructuredJsonFormatter(logging.Formatter):
         return json.dumps(log_data, ensure_ascii=False)
 
 
-def setup_logging(log_file_path: str = "log/app.log"):
+def setup_logging(log_file_path: str = "logs/app.log"):
     log_file = Path(log_file_path)
     log_file.parent.mkdir(parents=True, exist_ok=True)
 
