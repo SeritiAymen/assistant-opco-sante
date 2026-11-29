@@ -42,3 +42,13 @@ def test_invalid_json_leads_to_abstention():
     answer = generate_answer(provider, "Question de test", RESULTS)
     assert answer.abstained is True
     assert provider.calls == 2
+
+
+def test_inconsistent_abstention_leads_to_fallback():
+    provider = FakeProvider(
+        '{"answer": "Je ne sais pas", "citations": ["SSSMS-p2-1"], "abstained": true}'
+    )
+    answer = generate_answer(provider, "Question de test", RESULTS)
+    assert answer.abstained is True
+    assert answer.citations == []
+    assert provider.calls == 2
