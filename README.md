@@ -29,3 +29,9 @@ py src/main.py
 - Cellules fusionnées : les cellules couvertes contiennent `None`.
 - Les notes signalées par `*` sont séparées des tableaux.
 - Le schéma des contributions de la page 7 (SSSMS) est extrait dans le désordre.
+
+## Lancer l'interface
+
+python -m streamlit run app.py
+
+Puis ouvrir http://localhost:8501, choisir un secteur et poser une question.
