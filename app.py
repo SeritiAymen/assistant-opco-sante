@@ -7,11 +7,11 @@ from sentence_transformers import SentenceTransformer
 
 from src.agent import run_agent
 from src.agent_tools import build_registry
-from src.tool_schemas import TOOLS
 from src.bm25_search import load_json, tokenize
 from src.config import Settings
 from src.domain.exceptions import LLMError
 from src.provider.openrouter_provider import OpenRouterLLMProvider
+from src.tool_schemas import TOOLS
 from src.utils.logger import request_id_var, setup_logging
 from src.vector_search import MODEL_NAME
 
