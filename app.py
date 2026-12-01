@@ -5,11 +5,12 @@ import streamlit as st
 from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
 
-from src.answer import generate_answer
+from src.agent import run_agent
+from src.agent_tools import build_registry
+from src.tool_schemas import TOOLS
 from src.bm25_search import load_json, tokenize
 from src.config import Settings
 from src.domain.exceptions import LLMError
-from src.hybrid_search import hybrid_search
 from src.provider.openrouter_provider import OpenRouterLLMProvider
 from src.utils.logger import request_id_var, setup_logging
 from src.vector_search import MODEL_NAME
@@ -46,10 +47,8 @@ if st.button("Rechercher", type="primary") and question.strip():
     token = request_id_var.set(str(uuid4()))
     try:
         with st.spinner("Recherche en cours..."):
-            results = hybrid_search(
-                bm25, model, chunks, vectors, question, sector=sector
-            )
-            answer = generate_answer(provider, question, results)
+            registry = build_registry(bm25, model, chunks, vectors, sector=sector)
+            answer = run_agent(provider, question, registry, TOOLS)
     except LLMError:
         st.error(
             "Le service est momentanément indisponible. Réessayez dans un instant."
@@ -64,9 +63,9 @@ if st.button("Rechercher", type="primary") and question.strip():
         st.success(answer.answer)
 
         st.subheader("Sources")
-        retrieved = {c["chunk_id"]: c for c, _score in results}
+        chunks_by_id = {c["chunk_id"]: c for c in chunks}
         for cid in answer.citations:
-            c = retrieved[cid]
+            c = chunks_by_id[cid]
             label = f"{c['sector']} · mise à jour {c['updated']} · page {c['page']} · {c['section']}"
             with st.expander(label):
                 st.text(c["text"])
