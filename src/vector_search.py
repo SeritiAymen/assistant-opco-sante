@@ -6,7 +6,7 @@ from sentence_transformers import SentenceTransformer, util
 DATA_DIR = Path("data")
 EVAL_DIR = Path("eval")
 TOP_K = 3
-MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+MODEL_NAME = "intfloat/multilingual-e5-small"
 
 
 def load_json(path):

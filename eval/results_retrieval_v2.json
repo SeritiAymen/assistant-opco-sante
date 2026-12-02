@@ -1,0 +1,60 @@
+{
+  "bm25": {
+    "hit_at_3": 0.7333333333333333,
+    "mrr": 0.7,
+    "by_category": {
+      "milieu_de_passage": "3/4",
+      "tableau": "2/2",
+      "fin_de_passage": "3/3",
+      "calcul": "0/1",
+      "debut_de_passage": "1/1",
+      "ambigue": "1/1",
+      "multi_passages": "0/1",
+      "schema": "1/1",
+      "calcul_non_supporte": "0/1"
+    },
+    "failures": [
+      "Q10",
+      "Q16",
+      "Q18",
+      "Q20"
+    ]
+  },
+  "vectoriel": {
+    "hit_at_3": 0.9333333333333333,
+    "mrr": 0.8666666666666667,
+    "by_category": {
+      "milieu_de_passage": "4/4",
+      "tableau": "2/2",
+      "fin_de_passage": "3/3",
+      "calcul": "1/1",
+      "debut_de_passage": "1/1",
+      "ambigue": "1/1",
+      "multi_passages": "0/1",
+      "schema": "1/1",
+      "calcul_non_supporte": "1/1"
+    },
+    "failures": [
+      "Q18"
+    ]
+  },
+  "hybride": {
+    "hit_at_3": 0.8666666666666667,
+    "mrr": 0.8333333333333334,
+    "by_category": {
+      "milieu_de_passage": "3/4",
+      "tableau": "2/2",
+      "fin_de_passage": "3/3",
+      "calcul": "1/1",
+      "debut_de_passage": "1/1",
+      "ambigue": "1/1",
+      "multi_passages": "0/1",
+      "schema": "1/1",
+      "calcul_non_supporte": "1/1"
+    },
+    "failures": [
+      "Q16",
+      "Q18"
+    ]
+  }
+}

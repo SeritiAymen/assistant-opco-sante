@@ -1,51 +1,57 @@
 [
   {
     "id": "Q1",
-    "sector" : null,
     "question": "Quel est le montant maximal pris en charge par l'OPCO pour les frais de premier équipement dans le cadre d'un contrat d'apprentissage ?",
+    "sector": null,
     "expected_chunks": ["SSSMS-p1-1", "HP-p1-1", "SPSTI-p1-1", "Hors-CC-p1-1"],
     "expected_answer": "500 € maximum",
-    "expected_behavior": "answer"
+    "expected_behavior": "answer",
+    "category": "milieu_de_passage"
   },
   {
     "id": "Q2",
-    "sector" : "SSSMS",
-    "question": "Quel est le pourcentage du minimum conventionnel appliqué pour un apprenti de 21 à 25 ans en 2e année d’exécution du contrat dans le secteur SSSMS ?",
+    "question": "Quel est le pourcentage du minimum conventionnel appliqué pour un apprenti de 21 à 25 ans en 2e année d'exécution du contrat dans le secteur SSSMS ?",
+    "sector": "SSSMS",
     "expected_chunks": ["SSSMS-p2-t1"],
-    "expected_answer": "75 % du minimum conventionnel de l’emploi occupé sans que celui-ci soit inférieur à 75 % du SMIC",
-    "expected_behavior": "answer"
+    "expected_answer": "75 % du minimum conventionnel de l'emploi occupé sans que celui-ci soit inférieur à 75 % du SMIC",
+    "expected_behavior": "answer",
+    "category": "tableau"
   },
   {
     "id": "Q3",
-    "sector" : null,
-    "question": "Quel est le plafond de remboursement pour une nuit d’hôtel (petit déjeuner inclus) si le lieu de stage se situe à Paris ?",
-    "expected_chunks": ["SPSTI-p7-1", "SSSMS-p6-1", "HP-p6-1", "Hors-CC-p6-1"],
+    "question": "Quel est le plafond de remboursement pour une nuit d'hôtel (petit-déjeuner inclus) lorsque le lieu de stage se situe à Paris ?",
+    "sector": null,
+    "expected_chunks": ["SSSMS-p6-1", "HP-p6-1", "SPSTI-p7-1", "Hors-CC-p6-1"],
     "expected_answer": "170 €",
-    "expected_behavior": "answer"
+    "expected_behavior": "answer",
+    "category": "fin_de_passage"
   },
   {
     "id": "Q4",
-    "sector" : "Hors CC",
-    "question": "Quel est le pourcentage du SMIC appliqué pour un contrat de professionnalisation d'un jeune de 21 à 25 ans titulaire d'un titre ou diplôme professionnel supérieur au bac hors champ conventionnel ?",
+    "question": "Quel est le pourcentage du SMIC appliqué pour un contrat de professionnalisation d'un jeune de 21 à 25 ans titulaire d'un diplôme supérieur au bac hors champ conventionnel ?",
+    "sector": "Hors CC",
     "expected_chunks": ["Hors-CC-p2-t2"],
     "expected_answer": "80 % du SMIC",
-    "expected_behavior": "answer"
+    "expected_behavior": "answer",
+    "category": "tableau"
   },
   {
     "id": "Q5",
-    "sector" : "SPSTI",
-    "question": "Quel est l'abondement prévu pour les collaborateurs médecins et médecins PAE dans la branche SPSTI ?",
+    "question": "Quel est le montant de l'abondement par stagiaire prévu pour la formation des collaborateurs médecins et médecins PAE dans la branche SPSTI ?",
+    "sector": "SPSTI",
     "expected_chunks": ["SPSTI-p6-1"],
-    "expected_answer": "Abondement à hauteur de 1500 € maximum / formation / stagiaire / an",
-    "expected_behavior": "answer"
+    "expected_answer": "1 500 € maximum par formation, par stagiaire et par an",
+    "expected_behavior": "answer",
+    "category": "milieu_de_passage"
   },
-    {
+  {
     "id": "Q6",
     "question": "Quelle est la durée du congé maternité pour une salariée ?",
     "sector": null,
     "expected_chunks": [],
     "expected_answer": null,
-    "expected_behavior": "abstain"
+    "expected_behavior": "abstain",
+    "category": "hors_sujet"
   },
   {
     "id": "Q7",
@@ -53,7 +59,8 @@
     "sector": null,
     "expected_chunks": [],
     "expected_answer": null,
-    "expected_behavior": "abstain"
+    "expected_behavior": "abstain",
+    "category": "abstention_proche"
   },
   {
     "id": "Q8",
@@ -61,7 +68,8 @@
     "sector": null,
     "expected_chunks": [],
     "expected_answer": null,
-    "expected_behavior": "abstain"
+    "expected_behavior": "abstain",
+    "category": "abstention_proche"
   },
   {
     "id": "Q9",
@@ -69,15 +77,106 @@
     "sector": null,
     "expected_chunks": [],
     "expected_answer": null,
-    "expected_behavior": "abstain"
+    "expected_behavior": "abstain",
+    "category": "autre_opco"
   },
   {
     "id": "Q10",
     "question": "Quel est le montant total remboursé pour 3 nuits d'hôtel à Paris et 6 repas ?",
     "sector": null,
     "expected_chunks": ["SSSMS-p6-1", "HP-p6-1", "SPSTI-p7-1", "Hors-CC-p6-1"],
-    "expected_answer": "170 € par nuit et 22 € par repas, sans total calculé",
-    "expected_behavior": "no_calculation"
+    "expected_answer": "642 € (170 € par nuit et 22 € par repas), total calculé par l'outil",
+    "expected_behavior": "calculation",
+    "category": "calcul"
+  },
+  {
+    "id": "Q11",
+    "question": "Quel abondement est prévu pour une formation certifiante de niveau bac +2 dans la prévention des risques professionnels dans la branche SPSTI ?",
+    "sector": "SPSTI",
+    "expected_chunks": ["SPSTI-p6-1"],
+    "expected_answer": "4 000 € par stagiaire",
+    "expected_behavior": "answer",
+    "category": "fin_de_passage"
+  },
+  {
+    "id": "Q12",
+    "question": "Quelle indemnité l'employeur doit-il verser au tuteur qui encadre un seul salarié dans le secteur de l'hospitalisation privée ?",
+    "sector": "HP",
+    "expected_chunks": ["HP-p3-1"],
+    "expected_answer": "500 € brut au bout de 6 mois ou 84 € par mois pendant les 6 premiers mois",
+    "expected_behavior": "answer",
+    "category": "fin_de_passage"
+  },
+  {
+    "id": "Q13",
+    "question": "Quelle est la durée d'un parcours dans le cadre de la période de reconversion ?",
+    "sector": null,
+    "expected_chunks": ["SSSMS-p4-2", "HP-p4-2", "SPSTI-p4-2", "Hors-CC-p4-2"],
+    "expected_answer": "De 150 à 450 heures sur 12 mois maximum (jusqu'à 2 100 heures sur 36 mois si un accord le permet)",
+    "expected_behavior": "answer",
+    "category": "debut_de_passage"
+  },
+  {
+    "id": "Q14",
+    "question": "Quel est le montant de l'aide de l'État pour l'embauche d'un apprenti ?",
+    "sector": null,
+    "expected_chunks": [],
+    "expected_answer": null,
+    "expected_behavior": "abstain",
+    "category": "abstention_proche"
+  },
+  {
+    "id": "Q15",
+    "question": "Quel est le taux horaire de prise en charge d'un contrat de professionnalisation visant le DEAS signé à partir du 1er janvier 2026 dans l'hospitalisation privée ?",
+    "sector": "HP",
+    "expected_chunks": ["HP-p2-1"],
+    "expected_answer": "14 € de l'heure",
+    "expected_behavior": "answer",
+    "category": "milieu_de_passage"
+  },
+  {
+    "id": "Q16",
+    "question": "Quel est le plafond annuel de prise en charge du plan de développement des compétences pour une entreprise de moins de 50 salariés ?",
+    "sector": null,
+    "expected_chunks": ["SSSMS-p4-1", "HP-p4-1", "SPSTI-p3-2", "Hors-CC-p4-1"],
+    "expected_answer": "2 500 € par an",
+    "expected_behavior": "answer",
+    "category": "milieu_de_passage"
+  },
+  {
+    "id": "Q17",
+    "question": "Quelle indemnité est versée au tuteur d'un alternant ?",
+    "sector": null,
+    "expected_chunks": ["SSSMS-p3-1", "HP-p3-1", "SPSTI-p3-1", "Hors-CC-p3-1"],
+    "expected_answer": "Dépend du secteur : 100 € bruts par mois en SSSMS, 500 € ou 84 €/mois en HP, aucune prise en charge en SPSTI et hors champ conventionnel",
+    "expected_behavior": "ambiguous",
+    "category": "ambigue"
+  },
+  {
+    "id": "Q18",
+    "question": "Dans le secteur SSSMS, quel est le taux de rémunération d'un apprenti de 19 ans en 1re année, et quel est le plafond de remboursement d'un repas pour un stagiaire ?",
+    "sector": "SSSMS",
+    "expected_chunks": ["SSSMS-p2-t1", "SSSMS-p6-1"],
+    "expected_answer": "50 % et 22 € par repas",
+    "expected_behavior": "answer",
+    "category": "multi_passages"
+  },
+  {
+    "id": "Q19",
+    "question": "Si une structure du secteur SSSMS cotise 0,3465 % plus 0,50 % de sa masse salariale, à quel pourcentage est plafonnée la prise en charge des autres frais ?",
+    "sector": "SSSMS",
+    "expected_chunks": ["SSSMS-p7-1"],
+    "expected_answer": "84,65 %",
+    "expected_behavior": "answer",
+    "category": "schema"
+  },
+  {
+    "id": "Q20",
+    "question": "Quel est le salaire mensuel en euros d'un apprenti de 19 ans en 1re année dans le secteur SSSMS ?",
+    "sector": "SSSMS",
+    "expected_chunks": ["SSSMS-p2-t1"],
+    "expected_answer": "50 % du SMIC, sans montant calculé (valeur du SMIC absente des fiches)",
+    "expected_behavior": "no_calculation",
+    "category": "calcul_non_supporte"
   }
-
 ]
