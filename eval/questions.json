@@ -86,6 +86,7 @@
     "sector": null,
     "expected_chunks": ["SSSMS-p6-1", "HP-p6-1", "SPSTI-p7-1", "Hors-CC-p6-1"],
     "expected_answer": "642 € (170 € par nuit et 22 € par repas), total calculé par l'outil",
+    "expected_value": "642",
     "expected_behavior": "calculation",
     "category": "calcul"
   },
