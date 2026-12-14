@@ -13,8 +13,10 @@ d’OPCO Santé, avec des citations vérifiables.
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
 ```
+- Utiliser l'application : `pip install -r requirements.txt`
+- Développer (ingestion, tests, évaluation) : `pip install -r requirements-dev.txt`
+
 
 Télécharger les PDF listés dans `sources.md` dans `data/raw/`.
 

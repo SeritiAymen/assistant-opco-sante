@@ -25,7 +25,7 @@ def load_resources():
     setup_logging()
     chunks = load_json(CHUNKS_PATH)
     bm25 = BM25Okapi([tokenize(c["text"]) for c in chunks])
-    model = SentenceTransformer(MODEL_NAME, local_files_only=True)
+    model = SentenceTransformer(MODEL_NAME)
     vectors = model.encode([c["text"] for c in chunks], show_progress_bar=False)
     provider = OpenRouterLLMProvider(Settings())
     return chunks, bm25, model, vectors, provider

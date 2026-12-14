@@ -2,7 +2,10 @@
 .env
 
 # Données : PDF téléchargés, références dans sources.md
-data/
+data/*
+!data/processed/
+data/processed/*
+!data/processed/chunks.json
 
 # Python
 __pycache__/
