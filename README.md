@@ -80,6 +80,11 @@ flowchart LR
 - Les erreurs du fournisseur LLM sont classées en transitoires (nouvel essai avec délai croissant) ou fatales (arrêt immédiat).
 - Les logs sont au format JSON, reliés par un identifiant de requête, sans secret ni contenu utilisateur.
 
+### Décisions d'architecture
+- [ADR 001 – Le LLM ne calcule jamais](docs-adr/001-calcul-deterministe.md)
+- [ADR 002 – Citer seulement ce qui a été lu](docs-adr/002-citations-lues.md)
+- [ADR 003 – Recherche hybride RRF](docs-adr/003-recherche-hybride.md)
+
 ## Structure du dépôt
 
 | Élément | Rôle |
