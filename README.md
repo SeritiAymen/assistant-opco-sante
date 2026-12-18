@@ -108,30 +108,60 @@ flowchart LR
 
 ## Installation
 
+### Prérequis
+
+- Git
+- uv
+- Python 3.13 (géré par uv)
+- Une clé API OpenRouter
+
+### Installation locale
+
 ```bash
 git clone https://github.com/SeritiAymen/assistant-opco-sante.git
 cd assistant-opco-sante
-python -m venv .venv
+uv sync --locked
 ```
 
-Activer l'environnement virtuel, puis installer les dépendances :
+uv crée automatiquement l'environnement virtuel `.venv` et installe
+les dépendances verrouillées dans `uv.lock`.
 
-- pour utiliser l'application : `pip install -r requirements.txt`
-- pour développer (ingestion, tests, évaluation) : `pip install -r requirements-dev.txt`
+Copier le fichier `.env.example` vers `.env` :
 
-Copier `.env.example` vers `.env`, puis renseigner `OPENROUTER_API_KEY`.
+```bash
+cp .env.example .env
+```
+
+Renseigner ensuite la variable `OPENROUTER_API_KEY` dans `.env`.
+Ne jamais publier ce fichier.
+
+PyTorch est configuré pour fonctionner sur CPU.
+Aucune installation CUDA ni carte graphique dédiée n'est nécessaire.
+
+### Dépendances
+
+- `pyproject.toml` : dépendances et configuration du projet.
+- `uv.lock` : versions verrouillées.
+- `.python-version` : version Python de référence.
+- `requirements.txt` : installation alternative et déploiement Streamlit Cloud.
+- `requirements-dev.txt` : dépendances de développement pour l'installation avec pip.
 
 ## Utilisation
 
 | Action | Commande |
 |---|---|
-| Lancer l'interface | `python -m streamlit run app.py` |
-| Refaire l'ingestion (PDF dans `data/raw/`) | `python -m src.main` |
-| Évaluer la recherche (sans LLM) | `python -m src.eval_retrieval` |
-| Évaluer les réponses (avec LLM, reprenable) | `python -m src.eval_answer` |
-| Lancer les tests | `python -m pytest -v` |
+| Lancer l'interface | `uv run --locked streamlit run app.py` |
+| Refaire l'ingestion (PDF dans `data/raw/`) | `uv run --locked python -m src.main` |
+| Évaluer la recherche (sans LLM) | `uv run --locked python -m src.eval_retrieval` |
+| Évaluer les réponses (avec LLM, reprenable) | `uv run --locked python -m src.eval_answer` |
+| Lancer les tests | `uv run --locked pytest -v` |
+| Vérifier la qualité du code | `uv run --locked ruff check .` |
+| Vérifier le formatage | `uv run --locked ruff format --check .` |
 
-L'application déployée est privée et accessible sur invitation, pour protéger le quota du modèle gratuit.
+L'interface locale est accessible sur http://localhost:8501.
+
+L'application déployée est privée et accessible sur invitation,
+pour protéger le quota du modèle gratuit.
 
 ## Stack technique
 
@@ -145,6 +175,8 @@ L'application déployée est privée et accessible sur invitation, pour protége
 | Interface | Streamlit |
 | Qualité | pytest, ruff |
 | Déploiement | Streamlit Community Cloud |
+| Environnement Python | Python 3.13, uv |
+| Gestion des dépendances | pyproject.toml, uv.lock |
 
 ## Limites connues
 

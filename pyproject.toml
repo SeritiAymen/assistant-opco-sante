@@ -1,0 +1,38 @@
+[project]
+name = "opco-sante-assistant"
+version = "0.1.0"
+description = "Assistant documentaire et agent IA pour les prises en charge OPCO Santé"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+
+dependencies = [
+    "torch",
+    "sentence-transformers",
+    "rank-bm25",
+    "streamlit",
+    "requests",
+    "pydantic",
+    "pydantic-settings",
+]
+
+[dependency-groups]
+dev = [
+    "pdfplumber",
+    "pytest",
+    "ruff",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
